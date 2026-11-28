@@ -134,7 +134,44 @@
             </h2>
             <p class="text-gray-400 text-xs mt-3">نجران - مفرق الخميس - خلف مستوصف السلامة - شارع السمك</p>
         </div>
+        <button id="openAdmin" class="mt-4 px-4 py-2 rounded-full border border-white/20 text-gray-300 text-xs font-bold">لوحة التحكم</button>
     </footer>
+
+    <!-- Admin PIN Modal -->
+    <div id="pin-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-navy w-full max-w-sm rounded-3xl p-5 border border-white/10 shadow-2xl">
+            <h3 class="font-black text-white text-lg mb-3">دخول لوحة التحكم</h3>
+            <input id="adminPin" type="password" inputmode="numeric" placeholder="رمز الدخول" class="w-full bg-navyDark border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-brandYellow mb-3">
+            <button id="pinGo" class="w-full bg-brandYellow text-navyDark font-black rounded-xl py-2.5 mb-2">دخول</button>
+            <button id="pinClose" class="w-full border border-white/20 text-gray-300 font-bold rounded-xl py-2.5">إلغاء</button>
+        </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-navy w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-5 border border-white/10 shadow-2xl">
+            <h3 class="font-black text-white text-lg mb-3">لوحة تحكم المنيو</h3>
+            <label class="block text-xs text-gray-300 font-bold mb-1">القسم</label>
+            <select id="adminCat" class="w-full bg-navyDark border border-white/15 rounded-xl px-3 py-2.5 text-white mb-3"></select>
+            <div id="adminList" class="space-y-2 mb-4"></div>
+            <label class="block text-xs text-gray-300 font-bold mb-1">اسم الصنف</label>
+            <input id="fName" placeholder="مثال: كشري هرم القاهرة" class="w-full bg-navyDark border border-white/15 rounded-xl px-3 py-2.5 text-white mb-3 focus:outline-none focus:border-brandYellow">
+            <label class="block text-xs text-gray-300 font-bold mb-1">الوصف (اختياري)</label>
+            <input id="fDesc" placeholder="وصف الصنف" class="w-full bg-navyDark border border-white/15 rounded-xl px-3 py-2.5 text-white mb-3 focus:outline-none focus:border-brandYellow">
+            <label class="block text-xs text-gray-300 font-bold mb-1">السعر بالريال</label>
+            <input id="fPrice" type="number" min="0" placeholder="10" class="w-full bg-navyDark border border-white/15 rounded-xl px-3 py-2.5 text-white mb-3 focus:outline-none focus:border-brandYellow">
+            <label class="block text-xs text-gray-300 font-bold mb-1">صورة المنتج (اختياري)</label>
+            <div class="flex items-center gap-3 flex-wrap mb-4">
+                <label for="fImgFile" class="px-4 py-2 rounded-full border border-brandYellow text-brandYellow font-bold text-sm cursor-pointer">اختر صورة من الجهاز</label>
+                <input id="fImgFile" type="file" accept="image/*" class="hidden">
+                <img id="fImgPreview" alt="معاينة صورة المنتج" class="hidden w-16 h-16 rounded-xl object-cover">
+                <button id="fImgClear" class="hidden border border-white/20 text-gray-300 font-bold rounded-xl px-3 py-2 text-sm">حذف الصورة</button>
+            </div>
+            <button id="adminSave" class="w-full bg-brandYellow text-navyDark font-black rounded-xl py-2.5 mb-2">حفظ الصنف</button>
+            <button id="adminClose" class="w-full border border-white/20 text-gray-300 font-bold rounded-xl py-2.5">إغلاق</button>
+            <p class="text-xs text-gray-400 mt-3 leading-6">أي تعديل تحفظه هنا بيتنشر أونلاين ويظهر لكل العملاء فورًا.</p>
+        </div>
+    </div>
 
     <!-- Floating Cart Bar -->
     <div id="cart-bar" class="fixed bottom-0 left-0 right-0 bg-terracotta text-white p-3 shadow-2xl transform translate-y-full transition-transform duration-300 z-40">
@@ -238,8 +275,11 @@
         </div>
     </div>
 
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <script>
-        const menuData = [
+        const DEFAULT_MENU = [
             { id: 'k1', category: 'koshary', categoryTitle: 'الكشري المصري', name: 'كشري هرم القاهرة', desc: 'كشري مصري أصلي بالدقة والصلصة والتقلية', price: 10 },
             { id: 'k2', category: 'koshary', categoryTitle: 'الكشري المصري', name: 'كشري مخصوص', desc: 'حجم أكبر مع الخلطة المميزة', price: 15 },
             { id: 'k3', category: 'koshary', categoryTitle: 'الكشري المصري', name: 'كشري جامبو', desc: 'حجم عائلي كبير ومشبع', price: 20 },
@@ -296,6 +336,49 @@
             { id: 'a13', category: 'addons', categoryTitle: 'الإضافات والمشروبات', name: 'مياه', desc: '', price: 1 },
         ];
 
+        const MENU_KEY = 'haram_menu_v1';
+        const CATS = { koshary: 'الكشري المصري', meat: 'وجبات اللحوم', poultry: 'وجبات الدجاج والبط', samin: 'وجبات السمين', sandwiches: 'السندوتشات', addons: 'الإضافات والمشروبات' };
+        function validMenu(m) { return Array.isArray(m) && m.length && m.every(i => i && i.id && i.category && i.name && typeof i.price === 'number'); }
+        function loadMenu() { try { const s = JSON.parse(localStorage.getItem(MENU_KEY) || 'null'); if (validMenu(s)) return s; } catch (e) {} return JSON.parse(JSON.stringify(DEFAULT_MENU)); }
+        let menuData = loadMenu();
+        let IMAGES = {}; try { IMAGES = JSON.parse(localStorage.getItem('haram_images_v1') || '{}'); } catch (e) { IMAGES = {}; }
+        function saveImages() { try { localStorage.setItem('haram_images_v1', JSON.stringify(IMAGES)); } catch (e) {} }
+        const FIREBASE_CONFIG = {apiKey:"AIzaSyAVAislyGdJLn1jeRHjZ6UZAoQdIj0-VfU",authDomain:"amu-shrimbo.firebaseapp.com",projectId:"amu-shrimbo",storageBucket:"amu-shrimbo.firebasestorage.app",messagingSenderId:"751293590743",appId:"1:751293590743:web:f8e528885fbb3108451492"};
+        const PUB_TOKEN = "70b50059e83777969b17530d3698f9d5";
+        let db = null, auth = null, panelUnlocked = false, knownImgIds = new Set(Object.keys(IMAGES));
+        try { if (window.firebase) { firebase.initializeApp(FIREBASE_CONFIG); db = firebase.firestore(); auth = firebase.auth(); } } catch (e) {}
+        async function ensureAnon() { if (!auth) return false; if (auth.currentUser) return true; try { await auth.signInAnonymously(); return true; } catch (e) { return false; } }
+        async function publishOnline(silent) {
+            if (!db || !panelUnlocked) return false;
+            try {
+                if (!await ensureAnon()) throw new Error('auth');
+                await db.collection('menus').doc('haram').set({ json: JSON.stringify(menuData), pub: PUB_TOKEN, updatedAt: Date.now() });
+                const batch = db.batch();
+                Object.keys(IMAGES).forEach(id => { batch.set(db.collection('haramImages').doc(id), { name: id, img: IMAGES[id], pub: PUB_TOKEN, updatedAt: Date.now() }); knownImgIds.add(id); });
+                knownImgIds.forEach(id => { if (!IMAGES[id]) batch.delete(db.collection('haramImages').doc(id)); });
+                await batch.commit();
+                try { localStorage.removeItem('haram_pending_publish'); } catch (e) {}
+                if (!silent) alert('تم النشر أونلاين — ظاهر للعملاء الآن');
+                return true;
+            } catch (e) { if (!silent) alert('تعذر النشر أونلاين — جرّب تاني'); return false; }
+        }
+        async function loadOnline() {
+            if (!db) return;
+            try {
+                const snap = await db.collection('menus').doc('haram').get();
+                if (!snap.exists) return;
+                const data = JSON.parse(snap.data().json || 'null');
+                if (!validMenu(data)) return;
+                const imgs = await db.collection('haramImages').get();
+                const map = {}; imgs.forEach(d => { const v = d.data(); if (v && v.img) { map[d.id] = v.img; knownImgIds.add(d.id); } });
+                menuData = data; IMAGES = map;
+                try { localStorage.setItem(MENU_KEY, JSON.stringify(menuData)); } catch (e) {}
+                saveImages(); renderMenu();
+                if (!document.getElementById('admin-modal').classList.contains('hidden')) renderAdmin();
+            } catch (e) {}
+        }
+        function saveMenu() { try { localStorage.setItem(MENU_KEY, JSON.stringify(menuData)); } catch (e) {} saveImages(); renderMenu(); renderAdmin(); try { localStorage.setItem('haram_pending_publish', '1'); } catch (e) {} if (panelUnlocked) publishOnline(false); }
+
         let cart = {};
         let currentCategory = 'all';
         let orderType = 'توصيل';
@@ -341,6 +424,7 @@
                             return `
                                 <div class="menu-card rounded-2xl p-4 flex flex-col justify-between gap-3 shadow">
                                     <div class="flex items-center justify-between gap-3">
+                                        ${IMAGES[item.id] ? `<img src="${IMAGES[item.id]}" class="w-14 h-14 rounded-xl object-cover flex-none" alt="" loading="lazy" onerror="this.remove()">` : ''}
                                         <div class="flex-1">
                                             <h3 class="font-bold text-white text-base">${item.name}</h3>
                                             ${item.desc ? `<p class="text-xs text-brandYellow/90 mt-0.5">${item.desc}</p>` : ''}
@@ -561,7 +645,59 @@
             window.open(waUrl, '_blank');
         }
 
-        renderMenu();
+        const ADMIN_PIN = '9753';
+        let editId = null, adminImgData = '';
+        function setAdminImg(v) { adminImgData = v || ''; const pv = document.getElementById('fImgPreview'); if (adminImgData) { pv.src = adminImgData; pv.classList.remove('hidden'); document.getElementById('fImgClear').classList.remove('hidden'); } else { pv.removeAttribute('src'); pv.classList.add('hidden'); document.getElementById('fImgClear').classList.add('hidden'); } }
+        document.getElementById('fImgClear').onclick = () => { document.getElementById('fImgFile').value = ''; setAdminImg(''); };
+        document.getElementById('fImgFile').addEventListener('change', e => {
+            const f = e.target.files[0]; if (!f) return;
+            const url = URL.createObjectURL(f); const im = new Image();
+            im.onload = () => { const max = 420; const sc = Math.min(1, max / Math.max(im.width, im.height)); const cv = document.createElement('canvas'); cv.width = Math.round(im.width * sc); cv.height = Math.round(im.height * sc); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url); setAdminImg(cv.toDataURL('image/jpeg', .72)); };
+            im.onerror = () => { URL.revokeObjectURL(url); alert('تعذر قراءة الصورة'); };
+            im.src = url;
+        });
+        function clearAdminForm() { editId = null; document.getElementById('fName').value = ''; document.getElementById('fDesc').value = ''; document.getElementById('fPrice').value = ''; document.getElementById('fImgFile').value = ''; setAdminImg(''); document.getElementById('adminSave').textContent = 'حفظ الصنف'; }
+        function renderAdmin() {
+            const sel = document.getElementById('adminCat'); const cur = sel.value;
+            sel.innerHTML = Object.keys(CATS).map(k => '<option value="' + k + '">' + CATS[k] + '</option>').join('');
+            if (cur) sel.value = cur;
+            const cat = sel.value || 'koshary';
+            const box = document.getElementById('adminList'); box.innerHTML = '';
+            menuData.filter(i => i.category === cat).forEach(it => {
+                const r = document.createElement('div');
+                r.className = 'flex items-center gap-2 bg-navyDark border border-white/10 rounded-xl px-3 py-2';
+                r.innerHTML = '<span class="flex-1 text-white font-bold text-sm">' + it.name + ' — ' + it.price + ' ريال</span><button class="ed bg-brandYellow text-navyDark font-black rounded-lg px-3 py-1.5 text-sm">تعديل</button><button class="dl bg-red-900 text-red-200 font-black rounded-lg px-3 py-1.5 text-sm">حذف</button>';
+                r.querySelector('.ed').onclick = () => { editId = it.id; document.getElementById('fName').value = it.name; document.getElementById('fDesc').value = it.desc || ''; document.getElementById('fPrice').value = it.price; setAdminImg(IMAGES[it.id] || ''); document.getElementById('adminSave').textContent = 'حفظ التعديل'; };
+                r.querySelector('.dl').onclick = () => { if (!confirm('حذف ' + it.name + '؟')) return; menuData = menuData.filter(x => x.id !== it.id); delete IMAGES[it.id]; clearAdminForm(); saveMenu(); };
+                box.appendChild(r);
+            });
+            if (!box.children.length) box.innerHTML = '<p class="text-gray-400 text-sm">لا توجد أصناف</p>';
+        }
+        document.getElementById('adminCat').onchange = () => { clearAdminForm(); renderAdmin(); };
+        document.getElementById('adminSave').onclick = () => {
+            const name = document.getElementById('fName').value.trim();
+            const price = parseFloat(document.getElementById('fPrice').value);
+            if (!name || isNaN(price)) { alert('اكتب اسم الصنف والسعر'); return; }
+            const cat = document.getElementById('adminCat').value;
+            const id = editId || ('x' + Date.now());
+            const item = { id: id, category: cat, categoryTitle: CATS[cat], name: name, desc: document.getElementById('fDesc').value.trim(), price: price };
+            const ix = menuData.findIndex(x => x.id === id);
+            if (ix >= 0) menuData[ix] = item; else menuData.push(item);
+            if (adminImgData) IMAGES[id] = adminImgData; else delete IMAGES[id];
+            clearAdminForm(); saveMenu();
+        };
+        document.getElementById('openAdmin').onclick = () => { document.getElementById('adminPin').value = ''; document.getElementById('pin-modal').classList.remove('hidden'); };
+        document.getElementById('pinClose').onclick = () => document.getElementById('pin-modal').classList.add('hidden');
+        document.getElementById('pinGo').onclick = () => {
+            if (document.getElementById('adminPin').value !== ADMIN_PIN) { alert('رمز الدخول غير صحيح'); return; }
+            panelUnlocked = true;
+            document.getElementById('pin-modal').classList.add('hidden');
+            clearAdminForm(); renderAdmin(); document.getElementById('admin-modal').classList.remove('hidden');
+            ensureAnon().then(() => { let pend = false; try { pend = localStorage.getItem('haram_pending_publish') === '1'; } catch (e) {} if (pend) publishOnline(false); });
+        };
+        document.getElementById('adminClose').onclick = () => document.getElementById('admin-modal').classList.add('hidden');
+
+        renderMenu(); loadOnline();
     </script>
     <div id="toast-msg" style="display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1b223d;color:#f7d117;padding:12px 20px;border-radius:14px;font-weight:700;font-size:15px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center;max-width:90%;"></div>
 <!-- fbk: رأيك يهمنا -->
