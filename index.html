@@ -344,24 +344,28 @@
         let IMAGES = {}; try { IMAGES = JSON.parse(localStorage.getItem('haram_images_v1') || '{}'); } catch (e) { IMAGES = {}; }
         function saveImages() { try { localStorage.setItem('haram_images_v1', JSON.stringify(IMAGES)); } catch (e) {} }
         const FIREBASE_CONFIG = {apiKey:"AIzaSyAVAislyGdJLn1jeRHjZ6UZAoQdIj0-VfU",authDomain:"amu-shrimbo.firebaseapp.com",projectId:"amu-shrimbo",storageBucket:"amu-shrimbo.firebasestorage.app",messagingSenderId:"751293590743",appId:"1:751293590743:web:f8e528885fbb3108451492"};
-        const PUB_TOKEN = "70b50059e83777969b17530d3698f9d5";
+        const MENU_ID='haram';
+let pubProof='';
+async function derivePubProof(pin){const enc=new TextEncoder();const key=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('shahino-menu-v2:'+MENU_ID),iterations:210000,hash:'SHA-256'},key,256);return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return false;try{pubProof=await derivePubProof(pin);if(!db||!auth||!await ensureAnon()){pubProof='';return false}await db.collection('publishProofs').doc(MENU_ID).set({pub:pubProof,uid:auth.currentUser.uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});return true}catch(e){pubProof='';return false}}
         let db = null, auth = null, panelUnlocked = false, knownImgIds = new Set(Object.keys(IMAGES));
         try { if (window.firebase) { firebase.initializeApp(FIREBASE_CONFIG); db = firebase.firestore(); auth = firebase.auth(); } } catch (e) {}
         async function ensureAnon() { if (!auth) return false; if (auth.currentUser) return true; try { await auth.signInAnonymously(); return true; } catch (e) { return false; } }
-        async function publishOnline(silent) {
-            if (!db || !panelUnlocked) return false;
-            try {
-                if (!await ensureAnon()) throw new Error('auth');
-                await db.collection('menus').doc('haram').set({ json: JSON.stringify(menuData), pub: PUB_TOKEN, updatedAt: Date.now() });
-                const batch = db.batch();
-                Object.keys(IMAGES).forEach(id => { batch.set(db.collection('haramImages').doc(id), { name: id, img: IMAGES[id], pub: PUB_TOKEN, updatedAt: Date.now() }); knownImgIds.add(id); });
-                knownImgIds.forEach(id => { if (!IMAGES[id]) batch.delete(db.collection('haramImages').doc(id)); });
-                await batch.commit();
-                try { localStorage.removeItem('haram_pending_publish'); } catch (e) {}
-                if (!silent) alert('تم النشر أونلاين — ظاهر للعملاء الآن');
-                return true;
-            } catch (e) { if (!silent) alert('تعذر النشر أونلاين — جرّب تاني'); return false; }
-        }
+        async function publishOnline(silent){
+  if(!db||!panelUnlocked||!pubProof)return false;
+  try{
+    if(!await ensureAnon())throw new Error('auth');
+    const now=firebase.firestore.FieldValue.serverTimestamp();
+    const batch=db.batch();
+    batch.set(db.collection('publishProofs').doc(MENU_ID),{pub:pubProof,uid:auth.currentUser.uid,updatedAt:now});
+    batch.set(db.collection('menus').doc(MENU_ID),{json:JSON.stringify(menuData),updatedAt:now});
+    Object.keys(IMAGES).forEach(id=>{batch.set(db.collection('haramImages').doc(id),{name:id,img:IMAGES[id],updatedAt:now});knownImgIds.add(id)});knownImgIds.forEach(id=>{if(!IMAGES[id])batch.set(db.collection('haramImages').doc(id),{name:id,img:'',deleted:true,updatedAt:now})});
+    await batch.commit();
+    try{localStorage.removeItem('haram_pending_publish')}catch(e){}
+    if(!silent)alert('تم النشر أونلاين — ظاهر للعملاء الآن');
+    return true;
+  }catch(e){if(!silent)alert('تعذر النشر أونلاين — جرّب تاني');return false}
+}
         async function loadOnline() {
             if (!db) return;
             try {
@@ -645,7 +649,7 @@
             window.open(waUrl, '_blank');
         }
 
-        const ADMIN_PIN = '9753';
+        
         let editId = null, adminImgData = '';
         function setAdminImg(v) { adminImgData = v || ''; const pv = document.getElementById('fImgPreview'); if (adminImgData) { pv.src = adminImgData; pv.classList.remove('hidden'); document.getElementById('fImgClear').classList.remove('hidden'); } else { pv.removeAttribute('src'); pv.classList.add('hidden'); document.getElementById('fImgClear').classList.add('hidden'); } }
         document.getElementById('fImgClear').onclick = () => { document.getElementById('fImgFile').value = ''; setAdminImg(''); };
@@ -688,8 +692,8 @@
         };
         document.getElementById('openAdmin').onclick = () => { document.getElementById('adminPin').value = ''; document.getElementById('pin-modal').classList.remove('hidden'); };
         document.getElementById('pinClose').onclick = () => document.getElementById('pin-modal').classList.add('hidden');
-        document.getElementById('pinGo').onclick = () => {
-            if (document.getElementById('adminPin').value !== ADMIN_PIN) { alert('رمز الدخول غير صحيح'); return; }
+        document.getElementById('pinGo').onclick = async () => {
+            if (!await verifyPin(document.getElementById('adminPin').value)) { alert('رمز الدخول غير صحيح'); return; }
             panelUnlocked = true;
             document.getElementById('pin-modal').classList.add('hidden');
             clearAdminForm(); renderAdmin(); document.getElementById('admin-modal').classList.remove('hidden');
