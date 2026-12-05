@@ -261,6 +261,7 @@
                     <span class="text-gray-300 font-bold">إجمالي الأصناف:</span>
                     <span class="text-xl font-black text-brandYellow"><span id="modal-total">0</span> ريال</span>
                 </div>
+                <button id="reorderBtn" onclick="reorderLast()" style="display:none" class="w-full mb-2 bg-navy border border-brandYellow/60 text-brandYellow font-black py-2.5 rounded-xl transition text-sm">↩️ إعادة آخر طلب</button>
                 <button onclick="sendOrderToWhatsApp()" class="w-full bg-green-600 hover:bg-green-500 text-white font-black py-3 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-base">
                     <span>إرسال الطلب عبر واتساب</span>
                     <span>📲</span>
@@ -526,6 +527,31 @@ async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return 
             updateCartUI();
         }
 
+        function refreshReorderBtn() {
+            const b = document.getElementById('reorderBtn');
+            if (!b) return;
+            let has = false;
+            try { has = !!localStorage.getItem('haram_last_order'); } catch (e) {}
+            b.style.display = has ? 'block' : 'none';
+        }
+
+        function reorderLast() {
+            let saved = null;
+            try { saved = JSON.parse(localStorage.getItem('haram_last_order') || 'null'); } catch (e) {}
+            if (!saved) { showMsg('لا يوجد طلب سابق محفوظ.'); return; }
+            let added = 0;
+            Object.keys(saved).forEach(id => {
+                if (findCartItem(id) && saved[id] && saved[id].qty > 0) {
+                    cart[id] = { qty: saved[id].qty, note: saved[id].note || '' };
+                    added++;
+                }
+            });
+            if (!added) { showMsg('أصناف الطلب السابق لم تعد متاحة.'); return; }
+            renderMenu();
+            updateCartUI();
+            showMsg('تمت إعادة آخر طلب إلى السلة.');
+        }
+
         function updateItemNote(id, note) {
             if (cart[id]) {
                 cart[id].note = note;
@@ -591,6 +617,7 @@ async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return 
         }
 
         function openCartModal() {
+            refreshReorderBtn();
             document.getElementById('cart-modal').classList.remove('hidden');
         }
 
@@ -633,6 +660,10 @@ async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return 
         }
 
         function sendOrderToWhatsApp() {
+            if (!Object.keys(cart).length) {
+                showMsg('السلة فارغة، اختر صنفًا أولًا.');
+                return;
+            }
             const name = document.getElementById('cust-name').value.trim() || 'عميل';
             const address = document.getElementById('cust-address').value.trim();
             const notes = document.getElementById('cust-notes').value.trim();
@@ -676,6 +707,8 @@ async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return 
 
             const phone = '966548108774';
             const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+            try { localStorage.setItem('haram_last_order', JSON.stringify(cart)); } catch (e) {}
+            refreshReorderBtn();
             try { window.shahinoRecordOrder && window.shahinoRecordOrder(); } catch (e) {}
             window.open(waUrl, '_blank');
         }
