@@ -56,7 +56,7 @@
         }
         .offers-grid{display:grid;gap:12px}.offer-card{display:grid;grid-template-columns:132px 1fr;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(245,168,0,.35);border-radius:18px;padding:10px;align-items:center}.offer-img{width:132px;height:190px;object-fit:cover;border-radius:14px;background:#0b1f3a}.offer-price{font-weight:900;color:#fff}.offer-admin{border:1px solid rgba(245,168,0,.35);border-radius:16px;padding:12px;margin-bottom:14px;background:rgba(255,255,255,.04)}.offer-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px;margin-top:8px}.offer-thumb{width:54px;height:54px;object-fit:cover;border-radius:10px}@media(max-width:560px){.offer-card{grid-template-columns:112px 1fr}.offer-img{width:112px;height:164px}}
     </style>
-</head>
+<style>body,button,input,textarea,select,h1,h2,h3,h4,p,a,span,div{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","Geeza Pro",Tahoma,Arial,sans-serif!important}html,body{overflow-x:hidden!important;max-width:100%!important}body{padding-bottom:92px!important}#menu-container .grid{grid-template-columns:1fr!important}#menu-container img{object-fit:contain!important;height:auto!important;max-height:320px!important;width:100%!important}#cart-modal .sendfixed{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:12px!important;width:min(92vw,560px)!important;z-index:95!important;min-height:54px!important}.appbar{position:fixed;bottom:0;right:0;left:0;z-index:70;background:rgba(6,24,46,.97);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-top:1px solid rgba(245,197,24,.35)}.appbar a,.appbar button{color:#fff;text-decoration:none;font-weight:800;font-size:12.5px;background:none;border:none;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.appbar .ic{font-size:20px;line-height:1}.appbar .on{color:#f5c518}</style></head>
 <body class="min-h-screen">
 
     <!-- Header & Identity -->
@@ -262,7 +262,7 @@
                     <span class="text-xl font-black text-brandYellow"><span id="modal-total">0</span> ريال</span>
                 </div>
                 <button id="reorderBtn" onclick="reorderLast()" style="display:none" class="w-full mb-2 bg-navy border border-brandYellow/60 text-brandYellow font-black py-2.5 rounded-xl transition text-sm">↩️ إعادة آخر طلب</button>
-                <button onclick="sendOrderToWhatsApp()" class="w-full bg-green-600 hover:bg-green-500 text-white font-black py-3 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-base">
+                <button onclick="sendOrderToWhatsApp()" class="sendfixed w-full bg-green-600 hover:bg-green-500 text-white font-black py-3 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-base">
                     <span>إرسال الطلب عبر واتساب</span>
                     <span>📲</span>
                 </button>
@@ -815,5 +815,6 @@ async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return 
 <!-- shahino-visitor-order-counters -->
 
 <script>(function(){if(location.protocol.indexOf('http')!==0)return;var K='shahino-vc-haram-alqahira',ordersKey='shahino-apps-2026-haram-alqahira-orders',c=false;function setNum(id,v){var el=document.getElementById(id);if(el)el.textContent=Number(v||0).toLocaleString('en-US')}try{c=localStorage.getItem(K)==='1'}catch(e){}fetch('https://countapi.mileshilliard.com/api/v1/'+(c?'get':'hit')+'/shahino-apps-2026-haram-alqahira').then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number'){setNum('admin-vc-num',d.value);try{localStorage.setItem(K,'1')}catch(e){}}}).catch(function(){});function refreshOrders(){fetch('https://countapi.mileshilliard.com/api/v1/get/'+ordersKey).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')setNum('admin-oc-num',d.value)}).catch(function(){})}refreshOrders();setInterval(refreshOrders,5000);var orderBusy=false;window.shahinoRecordOrder=function(){if(orderBusy)return;orderBusy=true;fetch('https://countapi.mileshilliard.com/api/v1/hit/'+ordersKey,{keepalive:true}).then(function(r){return r.json()}).then(function(d){if(d&&typeof d.value==='number')setNum('admin-oc-num',d.value)}).catch(function(){}).finally(function(){setTimeout(function(){orderBusy=false},3000)})};})();</script>
+<nav class="appbar"><a href="#top" class="on"><span class="ic">⌂</span>الرئيسية</a><a href="#menu"><span class="ic">☰</span>المنيو</a><button onclick="document.getElementById('cart-bar')&&document.getElementById('cart-bar').click()"><span class="ic">🛒</span>السلة</button><a href="https://wa.me/966548108774" target="_blank" rel="noopener"><span class="ic">✆</span>اطلب</a></nav>
 </body>
 </html>
