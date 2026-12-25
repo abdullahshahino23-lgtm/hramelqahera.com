@@ -6,7 +6,10 @@
     <title>مطعم هرم القاهرة | المنيو والطلب عبر واتساب</title>
     <meta name="theme-color" content="#0b1f3a">
     <meta name="description" content="منيو مطعم هرم القاهرة في نجران — كشري مصري أصلي ووجبات لحوم ودجاج وبط وساندوتشات. اطلب عبر واتساب 0548108774">
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest.json?v=2">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="canonical" href="https://hramelqahera.com/">
     <link rel="icon" type="image/png" sizes="512x512" href="icon-name-512.png">
     <link rel="apple-touch-icon" href="icon-name-512.png">
@@ -1318,5 +1321,6 @@ async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return 
   syncTiles(); setTimeout(syncTiles,1500); setTimeout(syncTiles,4000); setTimeout(syncTiles,9000);
 })();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})})}</script>
 </body>
 </html>

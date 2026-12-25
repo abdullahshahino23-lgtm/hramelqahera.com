@@ -21,6 +21,7 @@
   "name": "مطعم هرم القاهرة",
   "scope": "./",
   "short_name": "هرم القاهرة",
-  "start_url": "./index.html",
-  "theme_color": "#1b223d"
+  "start_url": "./",
+  "theme_color": "#1b223d",
+  "id": "./"
 }
