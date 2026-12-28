@@ -1,5 +1,5 @@
-const CACHE="hram-elqahera-v1";
-const ASSETS=["./","./index.html","./offline.html","./manifest.json","./icon-name-512.png","./icon-name-maskable.png"];
+const CACHE="hram-elqahera-v2";
+const ASSETS=["./","./index.html","./offline.html","./manifest.json?v=3","./icon-name-512.png","./icon-name-maskable.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(ASSETS.map(u=>fetch(u,{cache:"reload"}).then(r=>{if(r.ok)return c.put(u,r)}).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{

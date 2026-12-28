@@ -2,13 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>مطعم هرم القاهرة | المنيو والطلب عبر واتساب</title>
     <meta name="theme-color" content="#0b1f3a">
     <meta name="description" content="منيو مطعم هرم القاهرة في نجران — كشري مصري أصلي ووجبات لحوم ودجاج وبط وساندوتشات. اطلب عبر واتساب 0548108774">
-    <link rel="manifest" href="manifest.json?v=2">
+    <link rel="manifest" href="manifest.json?v=3">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="هرم القاهرة">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="canonical" href="https://hramelqahera.com/">
     <link rel="icon" type="image/png" sizes="512x512" href="icon-name-512.png">
@@ -293,6 +294,20 @@ body.h-cart-open{overflow:hidden!important}
 .appbar .ic svg{width:19px;height:19px}
 @media(min-width:721px) and (max-width:1180px){#cart-bar.h-cart-bar{bottom:0}body.h-has-cart{padding-bottom:80px!important}}
 @media(max-height:620px){#cart-modal .h-cart-footer{padding-top:9px}#cart-modal .h-cart-footer>p{margin-bottom:5px}}
+/* hamora-update-20261228: safe-area + tablet */
+.site-header{padding-top:env(safe-area-inset-top)}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+#fbkWrap{top:calc(78px + env(safe-area-inset-top))!important}
+@media(min-width:721px) and (max-width:1180px){
+ #menu-container .grid{grid-template-columns:1fr 1fr!important}
+ .gal-grid{grid-template-columns:repeat(3,1fr)}
+ body{padding-bottom:24px!important}
+ body.h-has-cart{padding-bottom:96px!important}
+}
+@media(min-width:721px) and (max-width:1180px) and (orientation:landscape) and (max-height:900px){
+ #menu-container .grid{grid-template-columns:1fr 1fr!important}
+ .hero{padding-top:84px!important;padding-bottom:64px!important}
+}
 </style></head>
 <body class="min-h-screen" id="top">
 
@@ -327,7 +342,7 @@ body.h-cart-open{overflow:hidden!important}
 <main id="homePage">
 <section class="hero">
   <svg class="hero-wm" viewBox="0 0 120 100" fill="none" aria-hidden="true"><path d="M60 8L10 90H110L60 8Z" stroke="#f7d117" stroke-width="3" stroke-linejoin="round"/><path d="M60 22L38 55H82L60 22Z" fill="#f7d117"/></svg>
-  <img class="hero-logo" src="icon-512.png" alt="شعار هرم القاهرة">
+  <img class="hero-logo" src="icon-512.png" alt="شعار هرم القاهرة" onerror="this.onerror=null;this.src='icon-name-512.png'">
   <span class="hero-badge">مطعم مصري • في نجران</span>
   <h1>طعم مصر الأصيل<br><span>في نجران</span></h1>
   <p class="hero-sub">هرم القاهرة — كشري مصري أصلي بالدقة والصلصة والتقلية، ووجبات لحوم ودجاج وبط، وساندوتشات حواوشي وكبدة إسكندراني. اختر من المنيو واطلب عبر واتساب.</p>
@@ -335,6 +350,7 @@ body.h-cart-open{overflow:hidden!important}
     <a class="btn btn-gold" href="#menuSec">تفقد القائمة</a>
     <a class="hero-link" href="#about">من نحن ←</a>
     <button class="btn btn-ghost" onclick="openInquiryModal()">💬 استفسار للعزائم والولائم</button>
+    <button class="btn btn-ghost" id="installBtn" style="display:none">📲 تثبيت التطبيق</button>
   </div>
   <div class="hero-phone">للطلب والاستفسار: <a href="tel:+966548108774">0548 108 774</a></div>
   <p class="hero-free">✨ الخبز والمخلل وماء السلطة مجاناً | السلطات والطحينة خارج الطلبات ✨</p>
@@ -428,7 +444,7 @@ body.h-cart-open{overflow:hidden!important}
 
     <footer class="site-footer" id="contact">
   <div class="wrap">
-    <img class="f-logo" src="icon-512.png" alt="شعار هرم القاهرة">
+    <img class="f-logo" src="icon-512.png" alt="شعار هرم القاهرة" onerror="this.onerror=null;this.src='icon-name-512.png'">
     <div class="f-name">هرم القاهرة</div>
     <div class="f-en">ABO NOUR</div>
     <nav>
@@ -501,7 +517,7 @@ body.h-cart-open{overflow:hidden!important}
             <div class="flex items-center gap-3 flex-wrap mb-4">
                 <label for="fImgFile" class="px-4 py-2 rounded-full border border-brandYellow text-brandYellow font-bold text-sm cursor-pointer">اختر صورة من الجهاز</label>
                 <input id="fImgFile" type="file" accept="image/*" class="hidden">
-                <img id="fImgPreview" alt="معاينة صورة المنتج" class="hidden w-16 h-16 rounded-xl object-cover">
+                <img id="fImgPreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="معاينة صورة المنتج" class="hidden w-16 h-16 rounded-xl object-cover">
                 <button id="fImgClear" class="hidden border border-white/20 text-gray-300 font-bold rounded-xl px-3 py-2 text-sm">حذف الصورة</button>
             </div>
             <div class="img-hint">📐 مقاس صورة الصنف مربع 1:1 — أي صورة ترفعها بتتقص وتتظبط تلقائيًا على المقاس ده.</div>
@@ -522,7 +538,7 @@ body.h-cart-open{overflow:hidden!important}
                 <div class="flex items-center gap-3 flex-wrap mb-4">
                     <label for="offerImgFile" class="px-4 py-2 rounded-full border border-brandYellow text-brandYellow font-bold text-sm cursor-pointer">إرفاق صورة العرض</label>
                     <input id="offerImgFile" type="file" accept="image/*" class="hidden">
-                    <img id="offerImgPreview" alt="معاينة صورة العرض" class="admin-imgprev offer-prev hidden rounded-xl">
+                    <img id="offerImgPreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="معاينة صورة العرض" class="admin-imgprev offer-prev hidden rounded-xl">
                     <button id="offerImgClear" class="hidden border border-white/20 text-gray-300 font-bold rounded-xl px-3 py-2 text-sm">حذف الصورة</button>
                 </div>
                 <div class="img-hint">📐 مقاس صورة العرض 4:5 طولي — أي صورة ترفعها بتتقص وتتظبط تلقائيًا على المقاس ده، والمعاينة اللي فوق دي شكلها النهائي في المنيو.</div>
@@ -741,8 +757,17 @@ async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return 
     const batch=db.batch();
     batch.set(db.collection('publishProofs').doc(MENU_ID),{pub:pubProof,uid:auth.currentUser.uid,updatedAt:now});
     batch.set(db.collection('menus').doc(MENU_ID),{json:JSON.stringify(menuData),offersJson:JSON.stringify(offersForOnline()),updatedAt:now});
-    Object.keys(IMAGES).forEach(id=>{batch.set(db.collection('haramImages').doc(id),{name:id,img:IMAGES[id],updatedAt:now});knownImgIds.add(id)});knownImgIds.forEach(id=>{if(!IMAGES[id])batch.set(db.collection('haramImages').doc(id),{name:id,img:'',deleted:true,updatedAt:now})});
     await batch.commit();
+    try{
+      const imgBatch=db.batch();
+      imgBatch.set(db.collection('publishProofs').doc(MENU_ID),{pub:pubProof,uid:auth.currentUser.uid,updatedAt:now});
+      Object.keys(IMAGES).forEach(id=>{imgBatch.set(db.collection('haramImages').doc(id),{name:id,img:IMAGES[id],updatedAt:now});knownImgIds.add(id)});knownImgIds.forEach(id=>{if(!IMAGES[id])imgBatch.set(db.collection('haramImages').doc(id),{name:id,img:'',deleted:true,updatedAt:now})});
+      await imgBatch.commit();
+    }catch(imgErr){
+      try{localStorage.setItem('haram_pending_publish','1')}catch(e){}
+      if(!silent)alert('المنيو اتنشر، لكن نشر الصور تعذر — جرّب تاني');
+      return false;
+    }
     try{localStorage.removeItem('haram_pending_publish')}catch(e){}
     if(!silent)alert('تم النشر أونلاين — ظاهر للعملاء الآن');
     return true;
@@ -750,19 +775,30 @@ async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return 
 }
         async function loadOnline() {
             if (!db) return;
+            let menuOk = false;
             try {
                 const snap = await db.collection('menus').doc('haram').get();
-                if (!snap.exists) return;
-                const data = JSON.parse(snap.data().json || 'null');
-                if (!validMenu(data)) return;
-                const off = JSON.parse(snap.data().offersJson || 'null'); if (validOffers(off)) OFFERS = off;
-                const imgs = await db.collection('haramImages').get();
-                const map = {}; imgs.forEach(d => { const v = d.data(); if (v && v.img) { map[d.id] = v.img; knownImgIds.add(d.id); } });
-                menuData = data; IMAGES = map;
-                try { localStorage.setItem(MENU_KEY, JSON.stringify(menuData)); } catch (e) {}
-                saveImages(); saveOffersLocal(); renderOffers(); renderMenu(); updateCartUI();
-                if (!document.getElementById('admin-modal').classList.contains('hidden')) renderAdmin();
+                if (snap.exists) {
+                    const data = JSON.parse(snap.data().json || 'null');
+                    if (validMenu(data)) {
+                        menuData = data; menuOk = true;
+                        const off = JSON.parse(snap.data().offersJson || 'null'); if (validOffers(off)) OFFERS = off;
+                        try { localStorage.setItem(MENU_KEY, JSON.stringify(menuData)); } catch (e) {}
+                        saveOffersLocal();
+                    }
+                }
             } catch (e) {}
+            try {
+                const imgs = await db.collection('haramImages').get();
+                const merged = Object.assign({}, IMAGES);
+                imgs.forEach(d => { const v = d.data(); if (v && v.img) { merged[d.id] = v.img; knownImgIds.add(d.id); } else if (v && v.deleted) { delete merged[d.id]; knownImgIds.add(d.id); } });
+                IMAGES = merged; saveImages();
+            } catch (e) {}
+            renderOffers(); renderMenu(); updateCartUI();
+            if (window.haramSyncTiles) window.haramSyncTiles();
+            const am = document.getElementById('admin-modal');
+            if (am && !am.classList.contains('hidden')) renderAdmin();
+            return menuOk;
         }
         function saveMenu() { try { localStorage.setItem(MENU_KEY, JSON.stringify(menuData)); } catch (e) {} saveImages(); saveOffersLocal(); renderOffers(); renderMenu(); updateCartUI(); renderAdmin(); try { localStorage.setItem('haram_pending_publish', '1'); } catch (e) {} if (panelUnlocked) publishOnline(false); }
 
@@ -1315,12 +1351,27 @@ async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return 
       document.querySelectorAll("[data-dish]").forEach(function(el){
         var img=IMAGES[el.getAttribute("data-dish")];
         if(img){ el.style.backgroundImage='linear-gradient(rgba(11,31,58,.45),rgba(11,31,58,.75)),url("'+img+'")'; el.classList.add("has-img"); }
+        else { el.style.backgroundImage=""; el.classList.remove("has-img"); }
       });
     }catch(e){}
   }
-  syncTiles(); setTimeout(syncTiles,1500); setTimeout(syncTiles,4000); setTimeout(syncTiles,9000);
+  window.haramSyncTiles=syncTiles; syncTiles(); setTimeout(syncTiles,1500); setTimeout(syncTiles,4000); setTimeout(syncTiles,9000);
 })();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})})}</script>
+<div id="iosInstallHint" style="display:none;position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));right:14px;left:14px;z-index:96;background:#0b1f3a;color:#fff;border:2px solid #f5c518;border-radius:16px;padding:13px 16px;font-size:15px;font-weight:700;line-height:1.8;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)">لتثبيت هرم القاهرة على آيفون أو آيباد: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية». <button type="button" id="iosHintClose" aria-label="إغلاق" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;font-family:inherit">✕</button></div>
+<script>/* haram-install-20261228 */
+(function(){
+  var btn=document.getElementById('installBtn'),deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(btn)btn.style.display='inline-block'});
+  if(btn)btn.addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;btn.style.display='none'})});
+  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(ua.indexOf('Mac')>-1&&'ontouchend' in document);
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  var hint=document.getElementById('iosInstallHint');
+  try{if(ios&&!standalone&&sessionStorage.getItem('haram-ios-hint')!=='1')hint.style.display='block'}catch(e){if(ios&&!standalone)hint.style.display='block'}
+  var close=document.getElementById('iosHintClose');
+  if(close)close.addEventListener('click',function(){hint.style.display='none';try{sessionStorage.setItem('haram-ios-hint','1')}catch(e){}});
+})();
+</script>
+<script>if("serviceWorker" in navigator){var _hadSWController=!!navigator.serviceWorker.controller,_swReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(!_hadSWController||_swReloaded)return;_swReloaded=true;location.reload()});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")r.update()})}).catch(function(){})})}</script>
 </body>
 </html>
