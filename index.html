@@ -308,7 +308,98 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
  #menu-container .grid{grid-template-columns:1fr 1fr!important}
  .hero{padding-top:84px!important;padding-bottom:64px!important}
 }
-</style></head>
+</style><style>/* haram-restyle-20261229: modern chic restyle, Haram navy/gold/terracotta identity */
+:root{--hr-navy:#0b1f3a;--hr-navy2:#1b223d;--hr-gold:#f5c518;--hr-gold2:#f7d117;--hr-terra:#e65c24;--hr-cream:#fffaf0;--hr-ink:#16233c;--hr-muted:#5a6b7d;--hr-line:#efe3c2}
+html{scroll-behavior:smooth}
+body{background:var(--hr-cream)}
+/* header: glass */
+.site-header.scrolled{background:rgba(11,31,58,.88)!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom-color:rgba(245,197,24,.28)!important;box-shadow:0 10px 30px rgba(11,31,58,.28)!important}
+.brand b{letter-spacing:.2px}
+/* hero: richer layered navy, gold glow, dotted texture */
+.hero{background:radial-gradient(820px 460px at 50% -8%,rgba(245,197,24,.30),transparent 60%),radial-gradient(640px 420px at 88% 105%,rgba(230,92,36,.34),transparent 62%),radial-gradient(560px 380px at 6% 88%,rgba(39,49,86,.95),transparent 62%),linear-gradient(175deg,#081426 0%,#0b1f3a 38%,#1b223d 72%,#273156 100%)!important;padding-top:calc(112px + env(safe-area-inset-top))!important}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(247,209,23,.16) 1px,transparent 1.6px);background-size:26px 26px;opacity:.35;pointer-events:none}
+.hero::after{content:"";position:absolute;right:0;left:0;bottom:-1px;height:56px;background:linear-gradient(180deg,transparent,var(--hr-cream));pointer-events:none}
+.hero>:not(.hero-wm):not(.hero-mark){position:relative;z-index:1}
+.hero-logo{width:132px!important;height:132px!important;border:3px solid var(--hr-gold)!important;box-shadow:0 0 0 7px rgba(245,197,24,.16),0 0 44px rgba(245,197,24,.35),0 20px 38px rgba(0,0,0,.5)!important}
+.hero-badge{backdrop-filter:blur(8px);background:rgba(245,197,24,.12)!important;border-color:rgba(245,197,24,.55)!important;letter-spacing:.4px}
+.hero h1{font-size:clamp(40px,10vw,68px)!important;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.hero h1 span{background:linear-gradient(92deg,#f7d117,#f5c518 45%,#e65c24);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.hero-latin{direction:ltr;letter-spacing:6px;font-size:13px;font-weight:800;color:rgba(247,209,23,.85);margin-top:10px;text-transform:uppercase}
+.hero-sub{max-width:600px!important;color:#e6eef9!important}
+.hero-info{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:22px;max-width:640px}
+.hero-info span,.hero-info a{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(245,197,24,.35);color:#fff;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:750;text-decoration:none;backdrop-filter:blur(8px)}
+.hero-info a{color:var(--hr-gold2)}
+.hero-info b{color:var(--hr-gold2);font-weight:900}
+.btn{border-radius:999px!important;padding:14px 30px!important;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(135deg,#f7d117,#f5c518 55%,#e8a90c)!important;box-shadow:0 12px 26px rgba(245,197,24,.35)}
+.btn-ghost{backdrop-filter:blur(8px);background:rgba(255,255,255,.06)!important}
+.hero-free{background:rgba(0,0,0,.22);border:1px dashed rgba(245,197,24,.45);border-radius:999px;padding:8px 18px}
+/* section heads */
+.sec-head h2{font-size:30px!important;letter-spacing:.2px}
+.sec-head h2::after{width:84px!important;height:4px!important;background:linear-gradient(90deg,var(--hr-terra),var(--hr-gold))!important;border-radius:99px!important}
+/* preview carousel: navy glass cards */
+.preview{background:linear-gradient(180deg,var(--hr-cream),#fff)!important}
+.pv-card{flex-basis:232px!important;border-radius:24px!important;background:linear-gradient(160deg,#273156,#0b1f3a 70%)!important;border:1px solid rgba(245,197,24,.45)!important;box-shadow:0 16px 32px rgba(11,31,58,.22)!important;min-height:190px!important;padding:20px 18px!important}
+.pv-card.has-img{background-size:cover!important;background-position:center!important}
+.pv-card h3{color:#fff!important;font-size:18.5px!important}
+.pv-card .pv-cat{color:#ffe9a8!important}
+.pv-price{color:var(--hr-gold2)!important;font-size:18px!important}
+.pv-add{background:linear-gradient(135deg,#f7d117,#e8a90c)!important;color:#0b1f3a!important;width:42px!important;height:42px!important;box-shadow:0 8px 18px rgba(245,197,24,.4)}
+.pv-card .pv-ico{filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+/* menu section */
+.menu-sec{background:linear-gradient(180deg,#fff,var(--hr-cream) 30%,#fff7e6)!important}
+.h-search{border-radius:999px!important;border-color:var(--hr-line)!important;box-shadow:0 10px 26px rgba(11,31,58,.08);padding-inline:20px!important}
+.h-search:focus-within{border-color:var(--hr-gold)!important;box-shadow:0 0 0 4px rgba(245,197,24,.25)!important}
+.catnav{background:rgba(255,250,240,.9)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--hr-line)!important;border-radius:0 0 20px 20px}
+#category-tabs .category-btn{border-radius:999px!important;border-color:var(--hr-line)!important;padding:10px 20px!important;transition:all .15s}
+#category-tabs .category-btn.active{background:linear-gradient(135deg,#0b1f3a,#273156)!important;color:var(--hr-gold2)!important;border-color:#0b1f3a!important;box-shadow:0 10px 22px rgba(11,31,58,.28)}
+/* item cards: big photo, soft radius, price pill */
+#menu-container .grid{gap:16px!important}
+#menu-container .menu-card{border-radius:24px!important;border:1px solid var(--hr-line)!important;box-shadow:0 14px 30px rgba(11,31,58,.09)!important;padding:0 0 16px!important;overflow:hidden!important;transition:transform .15s,box-shadow .15s}
+#menu-container .menu-card:active{transform:scale(.99)}
+#menu-container .menu-card>div:first-child{display:block!important}
+#menu-container .menu-card img{width:100%!important;height:190px!important;max-height:190px!important;object-fit:cover!important;margin:0 0 4px!important;border-radius:0!important;display:block!important}
+#menu-container .menu-card>div:first-child>div{padding:10px 16px 0}
+#menu-container .menu-card h3{font-size:19.5px!important;color:var(--hr-ink)!important}
+#menu-container .menu-card p.text-xs{color:var(--hr-muted)!important;font-size:14.5px!important;line-height:1.75!important}
+#menu-container .menu-card p.text-terracotta{margin-top:10px!important}
+#menu-container .menu-card p.text-terracotta span{display:inline-block;background:linear-gradient(135deg,#fff3cf,#ffe9a8);color:#8a5a00!important;border:1px solid #f0d47a;border-radius:999px;padding:3px 14px;font-size:17px;font-weight:950}
+#menu-container .menu-card p.text-terracotta{color:#8a5a00!important;font-weight:800}
+#menu-container .menu-card div.flex.items-center.gap-2{padding:12px 16px 0;justify-content:flex-end}
+#menu-container .menu-card button[data-delta="1"]{background:linear-gradient(135deg,#e65c24,#c94a18)!important;color:#fff!important;border-radius:999px!important;padding:0 22px!important;height:44px!important;font-size:15.5px!important;box-shadow:0 10px 20px rgba(230,92,36,.32)}
+#menu-container .menu-card button[data-delta="-1"]{border-radius:50%!important;background:#fff!important;color:var(--hr-ink)!important;border:1.5px solid var(--hr-line)!important;width:44px!important;height:44px!important}
+#menu-container .menu-card span.font-black.text-brandYellow{color:var(--hr-ink)!important;font-size:17px}
+#menu-container .menu-card input{border-radius:14px!important;background:#fffaf0!important;color:var(--hr-ink)!important;border:1.5px solid var(--hr-line)!important;padding:11px 14px!important;margin:0 16px;width:calc(100% - 32px)!important}
+#menu-container .menu-card>div.pt-2{border-top:none!important;padding-top:12px!important}
+/* category heading pill */
+#menu-container .bg-brandRed{background:linear-gradient(135deg,#9e2a2b,#e65c24)!important;border:none!important;padding:7px 20px!important;font-size:16.5px!important;box-shadow:0 10px 20px rgba(158,42,43,.25)}
+/* gallery tiles */
+.gal-tile{border-radius:24px!important;box-shadow:0 16px 30px rgba(11,31,58,.18);min-height:160px!important}
+.gal-add{background:linear-gradient(135deg,#f7d117,#e8a90c)!important;width:40px!important;height:40px!important}
+/* offers */
+.h-offers-hero{border-radius:28px!important;background:radial-gradient(500px 240px at 85% -20%,rgba(230,92,36,.4),transparent 60%),linear-gradient(150deg,#1b223d,#0b1f3a)!important}
+#offersSec .offer-card{border-radius:24px!important;box-shadow:0 16px 32px rgba(11,31,58,.2)}
+/* branch + about + footer */
+.branch-card{border-radius:28px!important;background:rgba(255,255,255,.07)!important;backdrop-filter:blur(10px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.about .about-chips span{backdrop-filter:blur(6px)}
+.site-footer .f-logo{box-shadow:0 0 0 5px rgba(245,197,24,.18),0 14px 28px rgba(0,0,0,.4)}
+/* cart bar + appbar: floating glass pills */
+#cart-bar.h-cart-bar{left:12px!important;right:12px!important;border-radius:22px!important;border:1px solid rgba(245,197,24,.5)!important;background:rgba(11,31,58,.94)!important;backdrop-filter:blur(14px);box-shadow:0 18px 38px rgba(11,31,58,.4)!important}
+.appbar{background:rgba(8,20,38,.92)!important;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-top:1px solid rgba(245,197,24,.3)!important}
+.appbar .on{color:var(--hr-gold2)!important}
+#cart-modal .h-sheet{border-radius:28px 28px 0 0!important}
+@media(min-width:640px){#cart-modal .h-sheet{border-radius:28px!important}}
+/* tablet */
+@media(min-width:721px) and (max-width:1180px){
+ .hero-logo{width:124px!important;height:124px!important}
+ #menu-container .menu-card img{height:170px!important;max-height:170px!important}
+ .pv-card{flex-basis:250px!important}
+}
+@media(min-width:1181px){#menu-container .grid{grid-template-columns:repeat(3,1fr)!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,#menu-container .menu-card{transition:none}}
+</style>
+</head>
 <body class="min-h-screen" id="top">
 
     <header class="site-header" id="siteHeader">
@@ -345,6 +436,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
   <img class="hero-logo" src="icon-512.png" alt="شعار هرم القاهرة" onerror="this.onerror=null;this.src='icon-name-512.png'">
   <span class="hero-badge">مطعم مصري • في نجران</span>
   <h1>طعم مصر الأصيل<br><span>في نجران</span></h1>
+  <div class="hero-latin">Haram Al-Qahira · Abo Nour</div>
   <p class="hero-sub">هرم القاهرة — كشري مصري أصلي بالدقة والصلصة والتقلية، ووجبات لحوم ودجاج وبط، وساندوتشات حواوشي وكبدة إسكندراني. اختر من المنيو واطلب عبر واتساب.</p>
   <div class="hero-actions">
     <a class="btn btn-gold" href="#menuSec">تفقد القائمة</a>
@@ -352,6 +444,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
     <button class="btn btn-ghost" onclick="openInquiryModal()">💬 استفسار للعزائم والولائم</button>
     <button class="btn btn-ghost" id="installBtn" style="display:none">📲 تثبيت التطبيق</button>
   </div>
+  <div class="hero-info"><span>🛵 التوصيل <b>5–15 ريال</b> حسب الموقع</span><a href="tel:+966548108774">📞 <b dir="ltr">0548 108 774</b></a><span>📍 نجران — مفرق الخميس، شارع السمك</span></div>
   <div class="hero-phone">للطلب والاستفسار: <a href="tel:+966548108774">0548 108 774</a></div>
   <p class="hero-free">✨ الخبز والمخلل وماء السلطة مجاناً | السلطات والطحينة خارج الطلبات ✨</p>
   <svg class="hero-mark" viewBox="0 0 120 30" aria-hidden="true"><path d="M60 4L18 26H102L60 4Z" fill="none" stroke="#f5c518" stroke-width="2" stroke-linejoin="round"/><path d="M60 12L46 26H74L60 12Z" fill="#f7d117"/></svg>
