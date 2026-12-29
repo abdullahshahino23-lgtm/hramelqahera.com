@@ -399,8 +399,80 @@ body{background:var(--hr-cream)}
 @media(min-width:1181px){#menu-container .grid{grid-template-columns:repeat(3,1fr)!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,#menu-container .menu-card{transition:none}}
 </style>
+<style id="haram-hamora-style">
+/* haram like hamora (rizzo layout) 2026-12-29 — Haram navy/gold/terracotta identity */
+:root{--hz-navy:#0b1f3a;--hz-gold:#c9a227;--hz-terra:#e65c24;--hz-ink:#14181d;--hz-mut:#6b7280;--hz-line:#e5e7eb}
+body{background:#fff!important;color:var(--hz-ink)!important;padding-bottom:24px!important}
+body.h-has-cart{padding-bottom:96px!important}
+.site-header,.mobile-nav,.hero,.preview,.band,.branches,.gallery,.about,.appbar{display:none!important}
+.menu-sec{background:#fff!important;padding-top:8px!important}
+.menu-sec .wrap{max-width:1100px}
+.menu-sec .sec-head{display:none!important}
+.hz-head{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);padding:calc(14px + env(safe-area-inset-top)) 16px 10px;max-width:1100px;margin:0 auto}
+.hz-row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.hz-brand{display:flex;align-items:center;gap:8px;font-size:20px;white-space:nowrap;font-weight:800;color:var(--hz-ink)}
+.hz-brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--hz-gold)}
+.hz-back{width:42px;height:42px;border-radius:50%;border:1px solid var(--hz-line);background:#fff;font-size:20px;cursor:pointer;color:var(--hz-ink)}
+.hz-caps{display:flex;gap:10px;align-items:center}
+.hz-cap{border:1px solid var(--hz-line);background:#fff;border-radius:999px;padding:9px 13px;font-size:14px;white-space:nowrap;font-weight:700;cursor:pointer;color:var(--hz-ink);font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.06);text-decoration:none}
+.hz-cap .hz-off{color:var(--hz-terra)}
+.h-tools{position:sticky;top:74px;z-index:55;background:rgba(255,255,255,.97);padding:10px 0 6px}
+.h-search-label{display:none!important}
+.h-search{border:1px solid var(--hz-line)!important;border-radius:999px!important;padding:4px 20px!important;background:#fff!important;box-shadow:none!important;min-height:56px!important}
+.h-search input{font-size:16px!important}
+.catnav{position:static!important;background:#fff!important;backdrop-filter:none;border:none!important;border-radius:0!important}
+#category-tabs{display:flex;flex-wrap:nowrap!important;gap:10px;overflow-x:auto;padding:12px 2px;scrollbar-width:none}
+#category-tabs::-webkit-scrollbar{display:none}
+#category-tabs .category-btn{flex:0 0 auto;border:1px solid transparent!important;background:#eef1f5!important;color:var(--hz-ink)!important;border-radius:12px!important;padding:12px 20px!important;font-size:16px!important;font-weight:600!important;box-shadow:none!important}
+#category-tabs .category-btn.active{background:#fff!important;border:1.5px solid #111!important;color:var(--hz-ink)!important}
+#menu-container .bg-brandRed{background:none!important;color:var(--hz-ink)!important;font-size:28px!important;font-weight:800!important;padding:0!important;border:none!important;box-shadow:none!important;border-radius:0!important}
+#menu-container .h-0\.5{display:none!important}
+#menu-container .grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:26px 18px!important}
+@media(min-width:721px){#menu-container .grid{grid-template-columns:repeat(3,1fr)!important}}
+@media(min-width:1024px){#menu-container .grid{grid-template-columns:repeat(4,1fr)!important}}
+#menu-container .menu-card{background:#fff!important;border:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;overflow:visible!important}
+#menu-container .menu-card>div:first-child{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+#menu-container .menu-card img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1/1;object-fit:cover!important;border-radius:18px!important;margin:0!important;background:linear-gradient(150deg,var(--hz-navy),#273156)}
+#menu-container .menu-card>div:first-child>div{padding:12px 2px 0!important;width:100%!important}
+#menu-container .menu-card h3{font-size:19px!important;font-weight:700!important;color:var(--hz-ink)!important;margin:0 0 4px!important;line-height:1.45!important}
+#menu-container .menu-card p.text-xs{color:var(--hz-mut)!important;font-size:14.5px!important;line-height:1.45!important}
+#menu-container .menu-card p.text-terracotta{margin-top:6px!important;color:var(--hz-ink)!important;font-size:20px!important;font-weight:800!important}
+#menu-container .menu-card p.text-terracotta span{background:none!important;border:none!important;padding:0!important;color:var(--hz-ink)!important;font-size:20px!important;font-weight:800!important}
+#menu-container .menu-card div.flex.items-center.gap-2{padding:8px 2px 0!important;justify-content:flex-start!important}
+#menu-container .menu-card button[data-delta="1"]{background:var(--hz-navy)!important;color:#fff!important;border:none;border-radius:999px!important;padding:9px 20px!important;height:auto!important;min-height:42px;font-size:15px!important;font-weight:700;box-shadow:none!important}
+#menu-container .menu-card button[data-delta="-1"]{width:34px!important;height:34px!important;min-width:34px;min-height:34px;border-radius:50%!important;border:1px solid var(--hz-line)!important;background:#fff!important;color:var(--hz-ink)!important}
+#menu-container .menu-card span.font-black.text-brandYellow{color:var(--hz-ink)!important}
+#menu-container .menu-card input{border-radius:12px!important;background:#fff!important;color:var(--hz-ink)!important;border:1px solid var(--hz-line)!important;margin:8px 0 0;width:100%!important}
+#cart-bar.h-cart-bar{bottom:calc(12px + env(safe-area-inset-bottom))!important;left:12px!important;right:12px!important;border-radius:999px!important;background:var(--hz-navy)!important;border:none!important;box-shadow:0 14px 32px rgba(11,31,58,.35)!important;padding:12px 18px!important}
+.hz-loc{padding:36px 16px 8px;background:#fff}
+.hz-loc-card{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--hz-line);border-radius:22px;padding:28px 22px;text-align:center;box-shadow:0 12px 32px rgba(11,31,58,.08)}
+.hz-loc-pin{width:58px;height:58px;border-radius:50%;background:linear-gradient(150deg,var(--hz-navy),#273156);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.hz-loc h2{font-size:24px;font-weight:800;color:var(--hz-ink);margin:0 0 6px}
+.hz-loc .addr{color:var(--hz-mut);font-size:15.5px;line-height:1.9;margin:0 0 18px}
+.hz-loc-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-map{background:var(--hz-navy);color:#fff;border-radius:999px;padding:13px 32px;font-size:15.5px;font-weight:800;display:inline-block;text-decoration:none}
+.btn-call{background:#fff;color:var(--hz-ink);border:1px solid var(--hz-line);border-radius:999px;padding:13px 32px;font-size:15.5px;font-weight:800;display:inline-block;text-decoration:none}
+.site-footer{background:linear-gradient(180deg,#0b1f3a,#081426)!important}
+#iosInstallHint{bottom:calc(16px + env(safe-area-inset-bottom))!important}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.h-search input{border:none!important;outline:none!important;box-shadow:none!important;background:transparent!important}
+#fbkWrap{top:auto!important;bottom:calc(96px + env(safe-area-inset-bottom))!important}
+@media(max-width:480px){.hz-brand{font-size:17px;gap:6px}.hz-brand img{width:32px;height:32px}.hz-back{width:36px;height:36px}.hz-cap{padding:8px 11px;font-size:13px}.hz-cap-call{display:none!important}.hz-head{padding-inline:12px}}
+</style>
 </head>
 <body class="min-h-screen" id="top">
+<div class="hz-head">
+  <div class="hz-row">
+    <div class="hz-caps">
+      <a class="hz-cap" href="#offers"><span class="hz-off">🎁 العروض</span></a>
+      <button class="hz-cap" id="hzInstall" style="display:none">📲 تثبيت</button>
+      <a class="hz-cap hz-cap-call" href="tel:+966548108774">📞 اتصال</a>
+    </div>
+    <div class="hz-brand"><img src="icon-512.png" alt="شعار هرم القاهرة" onerror="this.onerror=null;this.src='icon-name-512.png'"><span>هرم القاهرة</span><button class="hz-back" id="hzBack" aria-label="رجوع للأعلى">›</button></div>
+  </div>
+</div>
+<h1 class="sr-only">هرم القاهرة — مطعم مصري في نجران</h1>
+
 
     <header class="site-header" id="siteHeader">
   <div class="header-in">
@@ -535,6 +607,17 @@ body{background:var(--hr-cream)}
 
 
 
+<section class="hz-loc" id="location">
+  <div class="hz-loc-card">
+    <div class="hz-loc-pin"><svg width="28" height="28" viewBox="0 0 24 24" fill="#f5c518" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 2 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div>
+    <h2>هرم القاهرة — نجران</h2>
+    <p class="addr">إدارة الحاج محمد أبو نور<br>نجران - مفرق الخميس - خلف مستوصف السلامة (شارع السمك)<br>🛵 التوصيل من 5 إلى 15 ريال حسب الموقع</p>
+    <div class="hz-loc-btns">
+      <a class="btn-map" href="https://wa.me/966548108774" target="_blank" rel="noopener">طلب عبر واتساب</a>
+      <a class="btn-call" href="tel:+966548108774">اتصال بالمطعم</a>
+    </div>
+  </div>
+</section>
     <footer class="site-footer" id="contact">
   <div class="wrap">
     <img class="f-logo" src="icon-512.png" alt="شعار هرم القاهرة" onerror="this.onerror=null;this.src='icon-name-512.png'">
@@ -996,7 +1079,7 @@ async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return 
                             return `
                                 <div class="menu-card rounded-2xl p-4 flex flex-col justify-between gap-3 shadow">
                                     <div class="flex items-center justify-between gap-3">
-                                        ${IMAGES[item.id] ? `<img src="${escOffer(IMAGES[item.id])}" class="w-14 h-14 rounded-xl object-cover flex-none" alt="" loading="lazy" onerror="this.remove()">` : ''}
+                                        <img src="${escOffer(IMAGES[item.id] || 'icon-512.png')}" class="w-14 h-14 rounded-xl object-cover flex-none" alt="${escOffer(item.name)}" loading="lazy" onerror="this.onerror=null;this.src='icon-512.png'">
                                         <div class="flex-1">
                                             <h3 class="font-bold text-white text-base">${escOffer(item.name)}</h3>
                                             ${item.desc ? `<p class="text-xs text-brandYellow/90 mt-0.5">${escOffer(item.desc)}</p>` : ''}
@@ -1466,5 +1549,17 @@ async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return 
 })();
 </script>
 <script>if("serviceWorker" in navigator){var _hadSWController=!!navigator.serviceWorker.controller,_swReloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(!_hadSWController||_swReloaded)return;_swReloaded=true;location.reload()});window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")r.update()})}).catch(function(){})})}</script>
+<script>
+(function(){
+  var back=document.getElementById('hzBack');
+  if(back)back.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  var cap=document.getElementById('hzInstall'),btn=document.getElementById('installBtn');
+  if(cap&&btn){
+    var sync=function(){cap.style.display=(btn.style.display&&btn.style.display!=='none')?'inline-block':'none'};
+    new MutationObserver(sync).observe(btn,{attributes:true,attributeFilter:['style']});sync();
+    cap.addEventListener('click',function(){btn.click()});
+  }
+})();
+</script>
 </body>
 </html>
