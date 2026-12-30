@@ -459,6 +459,49 @@ body.h-has-cart{padding-bottom:96px!important}
 #fbkWrap{top:auto!important;bottom:calc(96px + env(safe-area-inset-bottom))!important}
 @media(max-width:480px){.hz-brand{font-size:17px;gap:6px}.hz-brand img{width:32px;height:32px}.hz-back{width:36px;height:36px}.hz-cap{padding:8px 11px;font-size:13px}.hz-cap-call{display:none!important}.hz-head{padding-inline:12px}}
 </style>
+
+<style id="haram-sofra-style">
+/* Interactive sofra for Haram Al-Qahira 2026-12-30 — navy/gold/terracotta identity */
+.hs-sofra{position:relative;overflow:hidden;border-radius:28px;margin:4px 0 22px;padding:20px 14px 26px;color:#fff;background:#0b1f3a;background-image:repeating-linear-gradient(0deg,rgba(245,197,24,.07) 0 2px,transparent 2px 54px),repeating-linear-gradient(90deg,rgba(245,197,24,.07) 0 2px,transparent 2px 54px),radial-gradient(640px 340px at 50% -8%,rgba(230,92,36,.34),transparent 62%),linear-gradient(180deg,#0b1f3a,#1b223d 58%,#273156);box-shadow:0 20px 44px rgba(11,31,58,.28);border:1px solid rgba(245,197,24,.4)}
+.hs-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hs-brand{display:flex;align-items:center;gap:10px}
+.hs-brand img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid #f5c518;background:#0b1f3a}
+.hs-brand h2{font-size:24px;font-weight:900;line-height:1.25;color:#fff;margin:0}
+.hs-brand small{display:block;color:#f7d117;font-size:11px;letter-spacing:3px;direction:ltr;text-align:right;font-weight:800}
+.hs-cart{background:linear-gradient(180deg,#fdf6d8,#f5c518);color:#0b1f3a;border:0;border-radius:999px;padding:11px 18px;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.hs-sub{position:relative;z-index:2;color:#dbe7f5;font-size:14.5px;line-height:1.8;margin:10px 2px 0}
+.hs-stage{position:relative;max-width:920px;margin:8px auto 0;padding:8px 4px 6px}
+.hs-tray{position:absolute;inset:46px -4% 0;border-radius:50%;background:radial-gradient(circle at 50% 40%,#f6dc9f,#e0aa55 52%,#b97e33 80%,#8a5a1e);box-shadow:inset 0 0 54px rgba(120,70,10,.55),inset 0 0 0 10px rgba(245,197,24,.22),0 18px 38px rgba(0,0,0,.42)}
+.hs-tray::after{content:"";position:absolute;inset:9% 7%;border-radius:50%;border:2px dashed rgba(138,90,30,.45)}
+.hs-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,1fr);gap:20px 12px;padding:44px 5% 34px}
+@media(min-width:760px){.hs-grid{grid-template-columns:repeat(4,1fr);padding:62px 6% 48px}.hs-brand h2{font-size:30px}}
+.hs-dish{background:none;border:0;color:#fff;cursor:pointer;text-align:center;font-family:inherit;padding:0;animation:hsDrop .7s both;-webkit-tap-highlight-color:transparent}
+.hs-dish:nth-child(2){animation-delay:.09s}.hs-dish:nth-child(3){animation-delay:.18s}.hs-dish:nth-child(4){animation-delay:.27s}
+@keyframes hsDrop{from{opacity:0;transform:translateY(-44px) scale(.72)}to{opacity:1;transform:none}}
+.hs-plate{width:min(36vw,168px);aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 0 57%,#f3ead2 59% 72%,#d8c9a3 100%);box-shadow:0 14px 24px rgba(0,0,0,.42);transition:transform .25s;overflow:hidden;border:3px solid rgba(245,197,24,.65)}
+.hs-plate img{width:88%;height:88%;object-fit:cover;border-radius:50%;display:block;background:#0b1f3a}
+.hs-dish:hover .hs-plate,.hs-dish:focus-visible .hs-plate,.hs-dish:active .hs-plate{transform:scale(1.1) rotate(-2deg)}
+.hs-tag{display:inline-block;margin-top:9px;background:rgba(8,20,38,.92);border:1px solid rgba(245,197,24,.5);border-radius:13px;padding:6px 12px;font-weight:800;font-size:14.5px;line-height:1.5;max-width:100%}
+.hs-tag b{color:#f7d117;white-space:nowrap}
+.hs-full{position:relative;z-index:2;display:block;margin:14px auto 0;background:transparent;border:1.5px solid #f5c518;color:#f7d117;border-radius:999px;padding:9px 22px;font-weight:900;font-family:inherit;cursor:pointer;font-size:14.5px}
+.hs-sheet{position:fixed;inset:auto 0 0 0;z-index:100000;background:#fffdf4;color:#1b223d;border-radius:28px 28px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:90svh;overflow:auto;transform:translateY(108%);transition:transform .32s;box-shadow:0 -18px 44px rgba(0,0,0,.4);max-width:560px;margin:0 auto}
+.hs-sheet.open{transform:none}
+.hs-sheet .hs-big{width:150px;height:150px;margin:2px auto 8px;border-radius:50%;overflow:hidden;border:4px solid #f5c518;box-shadow:0 14px 28px rgba(11,31,58,.28);background:#0b1f3a}
+.hs-sheet .hs-big img{width:100%;height:100%;object-fit:cover;display:block}
+.hs-sheet h3{text-align:center;font-size:23px;font-weight:900;color:#0b1f3a;margin:4px 0}
+.hs-sheet .hs-desc{text-align:center;color:#5a6b7d;font-size:14.5px;line-height:1.8;margin:0 0 8px}
+.hs-opt{display:flex;justify-content:space-between;gap:10px;width:100%;padding:13px 16px;margin:8px 0;border:2px solid #e8ddb0;border-radius:15px;background:#fff;font-weight:800;cursor:pointer;font-family:inherit;font-size:15px;color:#1b223d;text-align:start}
+.hs-opt.on{border-color:#0b1f3a;background:#fdf6d8}
+.hs-opt b{color:#ba5a28;white-space:nowrap}
+.hs-qty{display:flex;align-items:center;justify-content:center;gap:20px;margin:14px 0 6px;font-size:23px;font-weight:900;color:#0b1f3a}
+.hs-qty button{width:44px;height:44px;border-radius:50%;border:0;background:#0b1f3a;color:#f7d117;font-size:23px;cursor:pointer;font-family:inherit;font-weight:900}
+.hs-sheet textarea{width:100%;border:2px solid #e8ddb0;border-radius:14px;padding:11px;font-size:15px;font-family:inherit;background:#fff;color:#1b223d}
+.hs-cta{width:100%;background:linear-gradient(180deg,#fdf6d8,#f5c518);border:0;border-radius:16px;padding:16px;font-size:17.5px;font-weight:900;cursor:pointer;margin-top:12px;color:#0b1f3a;font-family:inherit}
+.hs-ghost{width:100%;background:none;border:0;padding:12px;font-weight:900;cursor:pointer;color:#0b1f3a;font-family:inherit;font-size:15px}
+.hs-scrim{position:fixed;inset:0;z-index:99999;background:rgba(4,12,24,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.hs-scrim.open{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.hs-dish{animation:none}.hs-plate,.hs-sheet{transition:none}}
+</style>
 </head>
 <body class="min-h-screen" id="top">
 <div class="hz-head">
@@ -537,6 +580,16 @@ body.h-has-cart{padding-bottom:96px!important}
 <section class="menu-sec" id="menuSec">
   <div class="wrap">
     <div class="sec-head"><h2>المنيو الكامل</h2><p>اختر قسمك من الأعلى واطلب عبر واتساب — الأسعار بالريال السعودي</p></div>
+
+    <section class="hs-sofra" id="sofraSec" aria-label="سفرة هرم القاهرة التفاعلية">
+      <div class="hs-top">
+        <div class="hs-brand"><img src="icon-512.png" alt="شعار هرم القاهرة" onerror="this.onerror=null;this.src='icon-name-512.png'"><div><h2>سفرة هرم القاهرة</h2><small>HARAM AL-QAHIRA</small></div></div>
+        <button type="button" class="hs-cart" id="hsCartBtn">طلبك فاضي</button>
+      </div>
+      <p class="hs-sub">أطباقنا الرئيسية على السفرة — اضغط أي طبق لتشوف تفاصيله وتضيفه لطلبك، وباقي المنيو الكامل تحت.</p>
+      <div class="hs-stage"><div class="hs-tray" aria-hidden="true"></div><div class="hs-grid" id="hsGrid"></div></div>
+      <button type="button" class="hs-full" id="hsFullBtn">السفرة كاملة — شوف المنيو كله</button>
+    </section>
     <div class="h-tools">
       <label class="h-search-label" for="menuSearch">ابحث في المنيو</label>
       <div class="h-search">
@@ -1559,6 +1612,91 @@ async function verifyPin(pin){pin=String(pin||'').trim();if(pin.length<8)return 
     new MutationObserver(sync).observe(btn,{attributes:true,attributeFilter:['style']});sync();
     cap.addEventListener('click',function(){btn.click()});
   }
+})();
+</script>
+
+<div class="hs-scrim" id="hsScrim"></div>
+<div class="hs-sheet" id="hsSheet" role="dialog" aria-modal="true" aria-label="تفاصيل الطبق"></div>
+
+<script>
+/* Interactive sofra — reads menuData/IMAGES/cart bindings directly (let globals are not on window) */
+(function(){
+  var PICKS=['k1','m1','p3','sw1'];
+  var cur=null, qty=1;
+  function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function items(){try{return (typeof menuData!=='undefined'&&Array.isArray(menuData))?menuData:[]}catch(e){return[]}}
+  function imgOf(it){try{return (typeof IMAGES!=='undefined'&&IMAGES[it.id])||'icon-512.png'}catch(e){return 'icon-512.png'}}
+  function price(n){try{return cartPrice(n)}catch(e){return n}}
+  function picks(){
+    var all=items(), out=[], cats={};
+    function take(it){if(it&&out.length<4&&out.indexOf(it)<0&&!cats[it.category]){out.push(it);cats[it.category]=1}}
+    PICKS.forEach(function(id){var it=all.find(function(i){return i.id===id});if(it&&imgOf(it)!=='icon-512.png')take(it)});
+    all.forEach(function(it){if(imgOf(it)!=='icon-512.png')take(it)});
+    PICKS.forEach(function(id){take(all.find(function(i){return i.id===id}))});
+    all.forEach(take);
+    return out.slice(0,4);
+  }
+  function renderSofra(){
+    var g=document.getElementById('hsGrid'); if(!g)return;
+    g.innerHTML=picks().map(function(it){
+      return '<button type="button" class="hs-dish" data-hs-dish="'+esc(it.id)+'" aria-label="'+esc(it.name)+'">'
+        +'<span class="hs-plate"><img src="'+esc(imgOf(it))+'" alt="'+esc(it.name)+'" loading="lazy" onerror="this.onerror=null;this.src=\'icon-512.png\'"></span>'
+        +'<span class="hs-tag">'+esc(it.name)+' · <b>'+esc(price(it.price))+' ريال</b></span></button>';
+    }).join('');
+    g.querySelectorAll('[data-hs-dish]').forEach(function(b){b.addEventListener('click',function(){openDish(b.getAttribute('data-hs-dish'))})});
+    syncCartBtn();
+  }
+  function syncCartBtn(){
+    var btn=document.getElementById('hsCartBtn'); if(!btn)return;
+    var n=0,t=0;
+    try{Object.keys(cart).forEach(function(id){var it=findCartItem(id);if(it){n+=cart[id].qty;t+=it.price*cart[id].qty}})}catch(e){}
+    btn.textContent=n?('طلبك '+n+' · '+price(t)+' ريال'):'طلبك فاضي';
+  }
+  function openSheet(){document.getElementById('hsSheet').classList.add('open');document.getElementById('hsScrim').classList.add('open')}
+  function closeSheet(){document.getElementById('hsSheet').classList.remove('open');document.getElementById('hsScrim').classList.remove('open')}
+  function openDish(id){
+    var it=items().find(function(i){return i.id===id}); if(!it)return;
+    cur=it; qty=1; drawDish(); openSheet();
+  }
+  function drawDish(){
+    var sh=document.getElementById('hsSheet'); if(!sh||!cur)return;
+    var alts=items().filter(function(i){return i.category===cur.category}).slice(0,4);
+    if(alts.indexOf(cur)<0)alts=[cur].concat(alts.slice(0,3));
+    sh.innerHTML='<div class="hs-big"><img src="'+esc(imgOf(cur))+'" alt="'+esc(cur.name)+'" onerror="this.onerror=null;this.src=\'icon-512.png\'"></div>'
+      +'<h3>'+esc(cur.name)+'</h3>'
+      +(cur.desc?'<p class="hs-desc">'+esc(cur.desc)+'</p>':'')
+      +alts.map(function(o){return '<button type="button" class="hs-opt'+(o.id===cur.id?' on':'')+'" data-hs-opt="'+esc(o.id)+'"><span>'+esc(o.name)+'</span><b>'+esc(price(o.price))+' ريال</b></button>'}).join('')
+      +'<div class="hs-qty"><button type="button" id="hsMinus" aria-label="تقليل الكمية">−</button><span>'+qty+'</span><button type="button" id="hsPlus" aria-label="زيادة الكمية">+</button></div>'
+      +'<textarea id="hsNote" rows="2" maxlength="180" placeholder="ملاحظة للصنف (مثال: بدون بصل، زيادة دقة...)"></textarea>'
+      +'<button type="button" class="hs-cta" id="hsAdd">ضيفه للطلب · '+esc(price(cur.price*qty))+' ريال</button>'
+      +'<button type="button" class="hs-ghost" id="hsBack">السفرة كاملة</button>';
+    sh.querySelectorAll('[data-hs-opt]').forEach(function(b){b.addEventListener('click',function(){var it=items().find(function(i){return i.id===b.getAttribute('data-hs-opt')});if(it){cur=it;drawDish()}})});
+    document.getElementById('hsMinus').addEventListener('click',function(){qty=Math.max(1,qty-1);drawDish()});
+    document.getElementById('hsPlus').addEventListener('click',function(){qty++;drawDish()});
+    document.getElementById('hsBack').addEventListener('click',closeSheet);
+    document.getElementById('hsAdd').addEventListener('click',function(){
+      var note=(document.getElementById('hsNote').value||'').trim();
+      updateQty(cur.id,qty);
+      if(note){try{if(cart[cur.id]){cart[cur.id].note=cart[cur.id].note?(cart[cur.id].note+' — '+note).slice(0,180):note;saveCart();renderMenu();updateCartUI()}}catch(e){}}
+      closeSheet(); syncCartBtn();
+      try{showMsg('أُضيف: '+cur.name)}catch(e){}
+    });
+  }
+  document.getElementById('hsScrim').addEventListener('click',closeSheet);
+  document.getElementById('hsCartBtn').addEventListener('click',function(){
+    var n=0; try{n=Object.keys(cart).length}catch(e){}
+    if(n&&typeof openCartModal==='function')openCartModal();
+    else document.getElementById('menuSec').scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('hsFullBtn').addEventListener('click',function(){
+    var t=document.querySelector('.h-tools'); if(t)t.scrollIntoView({behavior:'smooth'});
+  });
+  var prevSync=window.haramSyncTiles;
+  window.haramSyncTiles=function(){if(prevSync)prevSync();renderSofra()};
+  renderSofra();
+  setTimeout(renderSofra,1500); setTimeout(renderSofra,4000); setTimeout(renderSofra,9000);
+  var cc=document.getElementById('cart-count'),ct=document.getElementById('cart-total');
+  if(cc&&ct&&window.MutationObserver){var mo=new MutationObserver(syncCartBtn);mo.observe(cc,{childList:true});mo.observe(ct,{childList:true})}
 })();
 </script>
 </body>
